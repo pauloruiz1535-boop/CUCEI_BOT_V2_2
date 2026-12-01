@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.10)
+project(cucei_bringup)
+find_package(ament_cmake REQUIRED)
+install(FILES escena.py celda.rviz DESTINATION share/${PROJECT_NAME})
+install(FILES celda.launch.py DESTINATION share/${PROJECT_NAME}/launch)
+ament_package()

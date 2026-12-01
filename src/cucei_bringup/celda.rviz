@@ -1,0 +1,31 @@
+Visualization Manager:
+  Global Options:
+    Fixed Frame: base_link
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Piso
+      Enabled: true
+      Cell Size: 0.1
+    - Class: rviz_default_plugins/RobotModel
+      Name: CUCEI-BOT
+      Enabled: true
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Piezas
+      Enabled: true
+      Marker Topic:
+        Value: /poses
+    - Class: rviz_default_plugins/Marker
+      Name: Estado
+      Enabled: true
+      Marker Topic:
+        Value: /estado_visual
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.65
+      Pitch: 0.50
+      Yaw: 1.15
+      Focal Point: {X: 0.3, Y: 0.0, Z: 0.35}

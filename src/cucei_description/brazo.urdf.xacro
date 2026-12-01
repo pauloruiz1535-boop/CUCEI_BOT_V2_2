@@ -1,0 +1,80 @@
+<robot name="cucei_bot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+ <!-- CUCEI-BOT V1: modelo didactico nuevo, reproducible. Unidades SI. -->
+ <material name="plata"><color rgba="0.72 0.76 0.81 1"/></material>
+ <material name="negro"><color rgba="0.11 0.13 0.16 1"/></material>
+ <material name="azul"><color rgba="0.43 0.45 0.47 1"/></material>
+
+  <!-- Inercia de paralelepipedo uniforme centrado en su COM. -->
+  <xacro:macro name="inercia_caja" params="masa x y z">
+   <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="${masa}"/>
+     <inertia ixx="${masa*(y*y+z*z)/12}" ixy="0" ixz="0" iyy="${masa*(x*x+z*z)/12}" iyz="0" izz="${masa*(x*x+y*y)/12}"/>
+   </inertial>
+  </xacro:macro>
+  <xacro:macro name="eslabon" params="nombre masa x y z color">
+   <link name="${nombre}">
+     <visual><origin xyz="0 0 ${z/2}"/><geometry><box size="${x} ${y} ${z}"/></geometry><material name="${color}"/></visual>
+     <collision><origin xyz="0 0 ${z/2}"/><geometry><box size="${x} ${y} ${z}"/></geometry></collision>
+     <!-- Inercia trasladada: el COM coincide con el centro geometrico. -->
+     <inertial><origin xyz="0 0 ${z/2}"/><mass value="${masa}"/>
+       <inertia ixx="${masa*(y*y+z*z)/12}" ixy="0" ixz="0" iyy="${masa*(x*x+z*z)/12}" iyz="0" izz="${masa*(x*x+y*y)/12}"/>
+     </inertial>
+   </link>
+  </xacro:macro>
+  <!-- Mundo: estructura cinematica con base anclada. -->
+  <link name="world"/>
+  <link name="base_link">
+   <visual><origin xyz="0 0 0.06"/><geometry><cylinder radius="0.13" length="0.12"/></geometry><material name="negro"/></visual>
+   <collision><origin xyz="0 0 0.06"/><geometry><cylinder radius="0.13" length="0.12"/></geometry></collision>
+   <inertial><origin xyz="0 0 0.06"/><mass value="4.0"/><inertia ixx="0.0264" ixy="0" ixz="0" iyy="0.0264" iyz="0"
+izz="0.0338"/></inertial>
+  </link>
+  <joint name="anclaje_mundo" type="fixed"><parent link="world"/><child link="base_link"/><origin xyz="0 0 0"/></joint>
+
+  <xacro:eslabon nombre="link_1" masa="1.5" x="0.09" y="0.09" z="0.28" color="plata"/>
+  <joint name="joint_1" type="revolute"><parent link="base_link"/><child link="link_1"/><origin xyz="0 0 0.12"/><axis xyz="0 0
+1"/><limit lower="-3.14" upper="3.14" effort="50" velocity="1.2"/><dynamics damping="1.5" friction="0.1"/></joint>
+  <xacro:eslabon nombre="link_2" masa="1.1" x="0.075" y="0.075" z="0.31" color="plata"/>
+  <joint name="joint_2" type="revolute"><parent link="link_1"/><child link="link_2"/><origin xyz="0 0 0.28"/><axis xyz="0 1 0"/><limit
+lower="-1.4" upper="1.4" effort="45" velocity="1.2"/><dynamics damping="1.5" friction="0.1"/></joint>
+  <xacro:eslabon nombre="link_3" masa="0.8" x="0.065" y="0.065" z="0.25" color="azul"/>
+  <joint name="joint_3" type="revolute"><parent link="link_2"/><child link="link_3"/><origin xyz="0 0 0.31"/><axis xyz="0 1 0"/><limit
+lower="-1.5" upper="1.5" effort="30" velocity="1.5"/><dynamics damping="1.2" friction="0.08"/></joint>
+  <xacro:eslabon nombre="link_4" masa="0.4" x="0.055" y="0.055" z="0.13" color="plata"/>
+  <joint name="joint_4" type="revolute"><parent link="link_3"/><child link="link_4"/><origin xyz="0 0 0.25"/><axis xyz="1 0 0"/><limit
+lower="-2.4" upper="2.4" effort="15" velocity="2.0"/><dynamics damping="0.8" friction="0.05"/></joint>
+
+
+  <!-- TCP original: se conserva la cinemática y la referencia del acople. -->
+  <link name="tcp"/>
+  <joint name="punta" type="fixed"><parent link="link_4"/><child link="tcp"/><origin xyz="0 0 0.16"/></joint>
+  <!-- Palma y dedos visibles; el contacto de la pieza se simula mediante Acople.
+       Sin colisiones en los dedos para no interferir con el acople virtual. -->
+  <link name="palma_garra">
+    <visual><geometry><box size="0.050 0.090 0.016"/></geometry><material name="negro"/></visual>
+    <xacro:inercia_caja masa="0.045" x="0.050" y="0.090" z="0.016"/>
+  </link>
+  <joint name="montaje_garra" type="fixed"><parent link="link_4"/><child link="palma_garra"/><origin xyz="0 0 0.130"/></joint>
+  <xacro:macro name="dedo" params="lado signo">
+    <link name="dedo_${lado}">
+      <visual><origin xyz="0 0 0.018"/><geometry><box size="0.020 0.010 0.052"/></geometry><material name="plata"/></visual>
+      <visual><origin xyz="0 ${-signo*0.003} 0.039"/><geometry><box size="0.022 0.006 0.012"/></geometry><material name="negro"/></visual>
+      <inertial><origin xyz="0 0 0.018"/><mass value="0.015"/><inertia ixx="0.000003505" iyy="0.00000388" izz="0.000000625" ixy="0" ixz="0" iyz="0"/></inertial>
+    </link>
+    <joint name="garra_${lado}" type="prismatic">
+      <parent link="link_4"/><child link="dedo_${lado}"/><origin xyz="0 ${signo*0.027} 0.138"/>
+      <axis xyz="0 ${signo} 0"/><limit lower="-0.003" upper="0.015" effort="8" velocity="0.05"/><dynamics damping="0.4"/>
+    </joint>
+  </xacro:macro>
+  <xacro:dedo lado="izquierda" signo="1"/>
+  <xacro:dedo lado="derecha" signo="-1"/>
+  <xacro:macro name="servo" params="i">
+    <joint name="joint_${i}"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+  </xacro:macro>
+  <ros2_control name="Control" type="system">
+    <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+    <xacro:servo i="1"/><xacro:servo i="2"/><xacro:servo i="3"/><xacro:servo i="4"/>
+    <joint name="garra_izquierda"><command_interface name="position"/><state_interface name="position"><param name="initial_value">0.012</param></state_interface><state_interface name="velocity"/></joint>
+    <joint name="garra_derecha"><command_interface name="position"/><state_interface name="position"><param name="initial_value">0.012</param></state_interface><state_interface name="velocity"/></joint>
+  </ros2_control>
+  <gazebo><plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin"><parameters>$(find cucei_description)/control.yaml</parameters></plugin></gazebo>
+</robot>

@@ -1,0 +1,21 @@
+<sdf version="1.8" xmlns:xacro="http://www.ros.org/wiki/xacro"><world name="celda">
+  <gravity>0 0 -9.81</gravity><physics name="paso" type="ignored"><max_step_size>0.002</max_step_size><real_time_factor>1</real_time_factor></physics>
+  <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
+  <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
+  <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+  <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+  <plugin filename="libacople.so" name="Acople"/>
+  <scene><ambient>0.65 0.65 0.65 1</ambient><background>0.8 0.8 0.8 1</background></scene>
+  <light name="luz" type="directional"><direction>0.1 0.1 -1</direction><diffuse>0.65 0.65 0.65 1</diffuse><cast_shadows>false</cast_shadows></light>
+  <xacro:macro name="bloque" params="nombre pose size color">
+    <model name="${nombre}"><static>true</static><pose>${pose} 0 0 0</pose><link name="cuerpo">
+    <visual name="visual"><geometry><box><size>${size}</size></box></geometry><material><ambient>${color}</ambient><diffuse>${color}</diffuse></material></visual>
+    <collision name="colision"><geometry><box><size>${size}</size></box></geometry></collision></link></model>
+  </xacro:macro>
+  <xacro:bloque nombre="piso" pose="0 0 -0.025" size="3 3 0.05" color="0.35 0.35 0.35 1"/>
+  <xacro:bloque nombre="mesa" pose="0.59 0 0.14" size="0.18 0.57 0.28" color="0.52 0.52 0.52 1"/>
+  <model name="camara"><static>true</static><pose>0.585 0 1.05 0 1.57079632679 0</pose><link name="sensor">
+    <sensor name="cenital" type="camera"><always_on>true</always_on><update_rate>10</update_rate><topic>/camara/imagen</topic>
+    <camera><camera_info_topic>/camara/info</camera_info_topic><horizontal_fov>0.9</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image><clip><near>0.05</near><far>3</far></clip></camera></sensor></link></model>
+  <!-- PIEZAS -->
+</world></sdf>

@@ -1,0 +1,32 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    brazo:
+      type: joint_trajectory_controller/JointTrajectoryController
+    garra:
+      type: joint_trajectory_controller/JointTrajectoryController
+brazo:
+  ros__parameters:
+    joints: [joint_1, joint_2, joint_3, joint_4]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    constraints:
+      goal_time: 3.0
+      stopped_velocity_tolerance: 0.10
+      joint_1: {trajectory: 0.15, goal: 0.025}
+      joint_2: {trajectory: 0.15, goal: 0.025}
+      joint_3: {trajectory: 0.15, goal: 0.025}
+      joint_4: {trajectory: 0.15, goal: 0.025}
+
+garra:
+  ros__parameters:
+    joints: [garra_izquierda, garra_derecha]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    constraints:
+      goal_time: 4.0
+      stopped_velocity_tolerance: 0.02
+      garra_izquierda: {trajectory: 0.0, goal: 0.002}
+      garra_derecha: {trajectory: 0.0, goal: 0.002}

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.10)
+project(cucei_task)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS tarea.py DESTINATION lib/${PROJECT_NAME})
+install(FILES plan.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

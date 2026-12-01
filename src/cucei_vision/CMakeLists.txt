@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.10)
+project(cucei_vision)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS vision.py DESTINATION lib/${PROJECT_NAME})
+install(FILES color.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

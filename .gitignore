@@ -1,0 +1,16 @@
+# ROS 2 / colcon
+/build/
+/install/
+/log/
+# Corridas locales (rosbags, logs y capturas)
+/evidencia/
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+# Editores y archivos temporales
+.vscode/
+.idea/
+*~
+.DS_Store

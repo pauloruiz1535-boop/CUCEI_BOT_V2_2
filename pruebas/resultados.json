@@ -1,0 +1,73 @@
+{
+  "cinematica": {
+    "ciclos": 120,
+    "tramos": 840,
+    "max_error_m": 2.7755575615628914e-16
+  },
+  "vision": {
+    "normal": {
+      "clasico": {
+        "correctas": 90,
+        "localizadas": 90,
+        "predicciones": 90,
+        "objetos": 90,
+        "ms_imagen": 5.77
+      },
+      "ia": {
+        "correctas": 90,
+        "localizadas": 90,
+        "predicciones": 90,
+        "objetos": 90,
+        "ms_imagen": 5.779
+      }
+    },
+    "dominante": {
+      "clasico": {
+        "correctas": 61,
+        "localizadas": 89,
+        "predicciones": 89,
+        "objetos": 90,
+        "ms_imagen": 5.746
+      },
+      "ia": {
+        "correctas": 63,
+        "localizadas": 89,
+        "predicciones": 89,
+        "objetos": 90,
+        "ms_imagen": 5.657
+      }
+    },
+    "penumbra": {
+      "clasico": {
+        "correctas": 21,
+        "localizadas": 21,
+        "predicciones": 22,
+        "objetos": 90,
+        "ms_imagen": 5.648
+      },
+      "ia": {
+        "correctas": 21,
+        "localizadas": 21,
+        "predicciones": 22,
+        "objetos": 90,
+        "ms_imagen": 5.645
+      }
+    },
+    "solape": {
+      "clasico": {
+        "correctas": 90,
+        "localizadas": 90,
+        "predicciones": 90,
+        "objetos": 90,
+        "ms_imagen": 5.767
+      },
+      "ia": {
+        "correctas": 90,
+        "localizadas": 90,
+        "predicciones": 90,
+        "objetos": 90,
+        "ms_imagen": 5.849
+      }
+    }
+  }
+}

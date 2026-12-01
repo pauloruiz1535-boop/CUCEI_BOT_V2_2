@@ -1,0 +1,7 @@
+{
+  "retiros_con_perturbacion": 48,
+  "escenas_logicas": 60,
+  "ciclos_logicos": 270,
+  "error_destino_sintetico_m": 0.0,
+  "nota": "Pruebas de planificación y observaciones sintéticas; no son corridas Gazebo."
+}

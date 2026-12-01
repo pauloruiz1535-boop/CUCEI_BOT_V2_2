@@ -1,0 +1,9 @@
+{
+  "escenas": 30,
+  "piezas": 180,
+  "tramos_v2": 1260,
+  "segundos_plan_v1": 46.57213115829133,
+  "segundos_plan_v2": 44.831182256469795,
+  "reduccion_pct": 3.7381774432961246,
+  "nota": "Solo duración de trayectorias planificadas; excluye visión, acople, arranque y dinámica real."
+}

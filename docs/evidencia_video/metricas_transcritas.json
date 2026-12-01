@@ -1,0 +1,58 @@
+{
+  "fuente": "VID-20261130-WA0000.mp4, fotogramas 00:02 y 01:36; transcripción redondeada, no archivo resultado.json original",
+  "sha256_video": "cc5f00c39e8f396ddeb692b65e45e8b200455aaf795ba9022990412f3716fb93",
+  "parametros": {
+    "cantidad": 6,
+    "semilla": 42,
+    "metodo": "ia",
+    "velocidad": 0.85
+  },
+  "completa": true,
+  "esperadas": 6,
+  "confirmadas": 6,
+  "tasa": 1.0,
+  "fallas": [],
+  "acople_simulado": true,
+  "tiempo_pared_s": 78.460891017,
+  "tiempo_planificado_s": 46.59550324448659,
+  "objetos": [
+    {
+      "orden": 1,
+      "clase": "rojo",
+      "tiempo_s": 10.67,
+      "error_xy_mm": 6.7096
+    },
+    {
+      "orden": 2,
+      "clase": "azul",
+      "tiempo_s": 11.178,
+      "error_xy_mm": 6.7247
+    },
+    {
+      "orden": 3,
+      "clase": "verde",
+      "tiempo_s": 11.278,
+      "error_xy_mm": 8.3509
+    },
+    {
+      "orden": 4,
+      "clase": "rojo",
+      "tiempo_s": 11.282,
+      "error_xy_mm": 8.1137
+    },
+    {
+      "orden": 5,
+      "clase": "verde",
+      "tiempo_s": 11.686,
+      "error_xy_mm": 7.0845
+    },
+    {
+      "orden": 6,
+      "clase": "azul",
+      "tiempo_s": 11.596,
+      "error_xy_mm": 12.6219
+    }
+  ],
+  "promedio_tiempo_simulado_por_pieza_s": 11.282,
+  "promedio_error_xy_mm": 8.268
+}
